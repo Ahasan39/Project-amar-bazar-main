@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Heart, Minus, Plus, ShoppingCart, Truck, Shield, RotateCcw } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
 import { PageHero } from "@/components/PageHero";
@@ -41,7 +41,8 @@ export const Route = createFileRoute("/products/$slug")({
 function ProductPage() {
   const { product } = Route.useLoaderData();
   const navigate = useNavigate();
-  const { addToCart, toggleWishlist, isInWishlist } = useCart();
+  const { addToCart, triggerFlyToCart, toggleWishlist, isInWishlist } = useCart();
+  const mainImgRef = useRef<HTMLImageElement | null>(null);
   const [qty, setQty] = useState(1);
   const [tab, setTab] = useState<"desc" | "reviews" | "shipping">("desc");
 
@@ -50,7 +51,14 @@ function ProductPage() {
   const savings = product.originalPrice ? product.originalPrice - product.price : 0;
   const inStock = product.inStock !== false;
 
-  const handleAdd = () => addToCart(product.slug, qty);
+  const handleAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
+    addToCart(product.slug, qty);
+    triggerFlyToCart({
+      imageSrc: product.image,
+      productName: product.name,
+      sourceEl: mainImgRef.current ?? e.currentTarget,
+    });
+  };
   const handleBuy = () => {
     addToCart(product.slug, qty);
     navigate({ to: "/checkout" });
@@ -72,7 +80,7 @@ function ProductPage() {
           {/* Image */}
           <div className="bg-card rounded-xl border border-border overflow-hidden">
             <div className="aspect-square bg-muted">
-              <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+              <img ref={mainImgRef} src={product.image} alt={product.name} className="w-full h-full object-cover" />
             </div>
             <div className="grid grid-cols-4 gap-2 p-3">
               {[1, 2, 3, 4].map((i) => (

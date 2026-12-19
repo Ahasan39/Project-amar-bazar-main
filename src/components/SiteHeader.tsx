@@ -10,7 +10,7 @@ export function SiteHeader() {
   const [searchQuery, setSearchQuery] = useState("");
   const [hideMobileHeader, setHideMobileHeader] = useState(false);
   const navigate = useNavigate();
-  const { count } = useCart();
+  const { count, pulseTick } = useCart();
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -59,9 +59,17 @@ export function SiteHeader() {
             <Link to="/track-order" aria-label="Track Order"><MapPin size={20} /></Link>
             <Link to="/account/login" aria-label="Sign In"><User size={20} /></Link>
             <Link to="/account/wishlist" aria-label="Wishlist"><Heart size={20} /></Link>
-            <Link to="/cart" aria-label={`Cart, ${count} items`} className="relative">
+            <Link to="/cart" aria-label={`Cart, ${count} items`} data-cart-target="header-cart" className="relative">
               <ShoppingCart size={20} />
-              <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 bg-primary text-primary-foreground text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{count}</span>
+              <span
+                key={pulseTick}
+                aria-hidden="true"
+                className={`absolute -top-1.5 -right-1.5 bg-primary text-primary-foreground text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold tabular-nums ${
+                  pulseTick > 0 ? "animate-cart-badge-pop" : ""
+                }`}
+              >
+                {count}
+              </span>
             </Link>
           </div>
         </div>
@@ -102,10 +110,21 @@ export function SiteHeader() {
               <Heart size={22} />
               <span className="text-[11px] mt-0.5 text-primary font-medium">Wishlist</span>
             </Link>
-            <Link to="/cart" className="flex flex-col items-center text-foreground hover:text-primary transition-colors relative">
+            <Link
+              to="/cart"
+              data-cart-target="header-cart"
+              className="flex flex-col items-center text-foreground hover:text-primary transition-colors relative"
+            >
               <div className="relative">
                 <ShoppingCart size={22} />
-                <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{count}</span>
+                <span
+                  key={pulseTick}
+                  className={`absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold tabular-nums ${
+                    pulseTick > 0 ? "animate-cart-badge-pop" : ""
+                  }`}
+                >
+                  {count}
+                </span>
               </div>
               <span className="text-[11px] mt-0.5 text-primary font-medium">Cart</span>
             </Link>

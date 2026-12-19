@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ShoppingCart, Heart } from "lucide-react";
 import type { Product } from "@/lib/data";
@@ -9,15 +10,21 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, variant = "vertical" }: ProductCardProps) {
-  const { addToCart, toggleWishlist, isInWishlist } = useCart();
+  const { addToCart, triggerFlyToCart, toggleWishlist, isInWishlist } = useCart();
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const savingsAmount = product.originalPrice ? product.originalPrice - product.price : 0;
   const inStock = product.inStock !== false;
   const wished = isInWishlist(product.slug);
 
-  const handleAdd = (e: React.MouseEvent) => {
+  const handleAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product.slug, 1);
+    triggerFlyToCart({
+      imageSrc: product.image,
+      productName: product.name,
+      sourceEl: imgRef.current ?? e.currentTarget,
+    });
   };
   const handleWish = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -42,7 +49,7 @@ export function ProductCard({ product, variant = "vertical" }: ProductCardProps)
           </span>
         )}
         <Link to="/products/$slug" params={{ slug: product.slug }} className="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
-          <img src={product.image} alt={product.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+          <img ref={imgRef} src={product.image} alt={product.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </Link>
         <div className="flex flex-col justify-between flex-1 min-w-0">
           <Link to="/products/$slug" params={{ slug: product.slug }}>
@@ -110,6 +117,7 @@ export function ProductCard({ product, variant = "vertical" }: ProductCardProps)
       <Link to="/products/$slug" params={{ slug: product.slug }} className="block">
         <div className="aspect-square overflow-hidden bg-muted">
           <img
+            ref={imgRef}
             src={product.image}
             alt={product.name}
             loading="lazy"

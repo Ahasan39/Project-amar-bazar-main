@@ -3,7 +3,7 @@ import { Home, LayoutGrid, ShoppingBag, Search, User } from "lucide-react";
 import { useCart } from "@/lib/cart";
 
 export function MobileBottomNav() {
-  const { count } = useCart();
+  const { count, pulseTick } = useCart();
 
   return (
     <nav
@@ -25,13 +25,29 @@ export function MobileBottomNav() {
         <li className="relative -mt-6">
           <Link
             to="/cart"
+            data-cart-target="mobile-cart"
+            aria-label={`Cart, ${count} items`}
             className="mx-auto w-16 h-16 rounded-full bg-primary border-4 border-card flex flex-col items-center justify-center gap-0.5 shadow-md"
           >
-            <div className="relative">
-              <ShoppingBag size={20} />
-              <span className="absolute -top-2 -right-2 bg-success text-success-foreground text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">{count}</span>
+            <div
+              key={pulseTick}
+              className={`flex flex-col items-center justify-center gap-0.5 ${
+                pulseTick > 0 ? "animate-cart-mobile-bounce" : ""
+              }`}
+            >
+              <div className="relative">
+                <ShoppingBag size={20} />
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-2 -right-2 bg-success text-success-foreground text-[9px] min-w-[16px] h-4 px-0.5 rounded-full flex items-center justify-center font-bold tabular-nums ${
+                    pulseTick > 0 ? "animate-cart-badge-pop" : ""
+                  }`}
+                >
+                  {count}
+                </span>
+              </div>
+              <span className="text-[9px] font-bold tracking-wide">CART</span>
             </div>
-            <span className="text-[9px] font-bold tracking-wide">CART</span>
           </Link>
         </li>
         <li>

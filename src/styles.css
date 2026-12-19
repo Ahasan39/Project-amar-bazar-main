@@ -166,3 +166,151 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+@keyframes cart-basket-bounce {
+  0% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+  28% {
+    transform: translate3d(-4px, -2px, 0) scale3d(1.08, 0.94, 1);
+  }
+  56% {
+    transform: translate3d(1px, 0, 0) scale3d(0.96, 1.05, 1);
+  }
+  80% {
+    transform: translate3d(-1px, 0, 0) scale3d(1.02, 0.99, 1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes cart-mobile-bounce {
+  0% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+  30% {
+    transform: translate3d(0, -5px, 0) scale3d(1.1, 0.94, 1);
+  }
+  60% {
+    transform: translate3d(0, 1px, 0) scale3d(0.95, 1.05, 1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes cart-badge-pop {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  40% {
+    transform: scale3d(1.32, 1.32, 1);
+  }
+  75% {
+    transform: scale3d(0.92, 0.92, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.animate-cart-bounce {
+  animation: cart-basket-bounce 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cart-mobile-bounce {
+  animation: cart-mobile-bounce 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cart-badge-pop {
+  animation: cart-badge-pop 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Folding Basket GPU-composited fold/unfold transitions */
+.folding-basket-stage {
+  perspective: 1100px;
+}
+
+.folding-basket-panel {
+  transform-origin: right center;
+  will-change: transform, opacity;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    visibility 300ms;
+}
+
+.folding-basket-panel[data-state="closed"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(28px, 0, 0) scale3d(0.9, 0.86, 1) rotateY(-16deg);
+}
+
+.folding-basket-panel[data-state="open"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateY(0deg);
+}
+
+.folding-basket-pill {
+  transform-origin: right center;
+  will-change: transform, opacity;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    visibility 240ms;
+}
+
+.folding-basket-pill[data-state="hidden"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0) scale3d(0.94, 0.94, 1);
+}
+
+.folding-basket-pill[data-state="visible"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+.folding-basket-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folding-basket-accordion[data-state="open"] {
+  grid-template-rows: 1fr;
+}
+
+.folding-basket-accordion > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cart-bounce,
+  .animate-cart-mobile-bounce,
+  .animate-cart-badge-pop {
+    animation: none !important;
+  }
+
+  .folding-basket-panel,
+  .folding-basket-pill,
+  .folding-basket-accordion {
+    transition-duration: 0.01ms !important;
+  }
+
+  .folding-basket-panel[data-state="closed"] {
+    transform: none;
+  }
+
+  .folding-basket-pill[data-state="hidden"] {
+    transform: none;
+  }
+}
