@@ -15,13 +15,13 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ loaderData }) => {
     const product = loaderData?.product;
-    if (!product) return { meta: [{ title: "Product — GhorerBazar" }] };
+    if (!product) return { meta: [{ title: "Product — SaudaGhor" }] };
     return {
       meta: [
-        { title: `${product.name} — GhorerBazar` },
-        { name: "description", content: product.description ?? `Buy ${product.name} at GhorerBazar.` },
-        { property: "og:title", content: `${product.name} — GhorerBazar` },
-        { property: "og:description", content: product.description ?? `Buy ${product.name} at GhorerBazar.` },
+        { title: `${product.name} — SaudaGhor` },
+        { name: "description", content: product.description ?? `Buy ${product.name} at SaudaGhor.` },
+        { property: "og:title", content: `${product.name} — SaudaGhor` },
+        { property: "og:description", content: product.description ?? `Buy ${product.name} at SaudaGhor.` },
         { property: "og:image", content: product.image },
         { name: "twitter:image", content: product.image },
       ],

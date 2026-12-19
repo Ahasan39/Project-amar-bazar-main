@@ -1,5 +1,7 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { CartProvider } from "@/lib/cart";
+import faviconImg from "@/assets/favicon.png";
+import ogImage from "@/assets/saudaghor-og.png";
 
 import appCss from "../styles.css?url";
 
@@ -38,15 +40,20 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GhorerBazar — Authentic Grocery Delivered" },
-      { name: "description", content: "Your trusted online grocery store for pure and organic food products." },
-      { name: "author", content: "GhorerBazar" },
-      { property: "og:title", content: "GhorerBazar — Authentic Grocery Delivered" },
+      { title: "SaudaGhor — Authentic Grocery Delivered" },
+      { name: "description", content: "SaudaGhor — your trusted online grocery store for pure, authentic, and organic food products delivered across Bangladesh." },
+      { name: "author", content: "SaudaGhor" },
+      { property: "og:site_name", content: "SaudaGhor" },
+      { property: "og:title", content: "SaudaGhor — Authentic Grocery Delivered" },
       { property: "og:description", content: "Your trusted online grocery store for pure and organic food products." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: ogImage },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: ogImage },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: faviconImg },
+      { rel: "apple-touch-icon", href: faviconImg },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

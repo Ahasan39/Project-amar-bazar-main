@@ -6,8 +6,8 @@ import { brands } from "@/lib/data";
 export const Route = createFileRoute("/brands")({
   head: () => ({
     meta: [
-      { title: "All Brands — GhorerBazar" },
-      { name: "description", content: "Discover trusted brands available at GhorerBazar." },
+      { title: "All Brands — SaudaGhor" },
+      { name: "description", content: "Discover trusted brands available at SaudaGhor." },
     ],
   }),
   component: BrandsPage,

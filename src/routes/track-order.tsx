@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/track-order")({
   head: () => ({
     meta: [
-      { title: "Track Your Order — GhorerBazar" },
+      { title: "Track Your Order — SaudaGhor" },
       { name: "description", content: "Check the status of your order in real time." },
     ],
   }),
@@ -31,7 +31,7 @@ function TrackOrderPage() {
         >
           <div>
             <label className="block text-sm font-medium text-foreground mb-1">Order ID</label>
-            <input name="orderId" required placeholder="e.g. GB-12345678" className="w-full border border-border rounded-md px-3 py-2.5 text-sm bg-background focus:border-primary focus:outline-none" />
+            <input name="orderId" required placeholder="e.g. SG-12345678" className="w-full border border-border rounded-md px-3 py-2.5 text-sm bg-background focus:border-primary focus:outline-none" />
           </div>
           <div>
             <label className="block text-sm font-medium text-foreground mb-1">Phone Number</label>

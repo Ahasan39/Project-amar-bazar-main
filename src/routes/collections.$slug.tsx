@@ -15,10 +15,10 @@ export const Route = createFileRoute("/collections/$slug")({
     const name = loaderData?.category.name ?? "Category";
     return {
       meta: [
-        { title: `${name} — GhorerBazar` },
-        { name: "description", content: `Shop premium ${name} products at GhorerBazar. Authentic, pure and delivered fresh.` },
-        { property: "og:title", content: `${name} — GhorerBazar` },
-        { property: "og:description", content: `Shop premium ${name} at GhorerBazar.` },
+        { title: `${name} — SaudaGhor` },
+        { name: "description", content: `Shop premium ${name} products at SaudaGhor. Authentic, pure and delivered fresh.` },
+        { property: "og:title", content: `${name} — SaudaGhor` },
+        { property: "og:description", content: `Shop premium ${name} at SaudaGhor.` },
       ],
     };
   },

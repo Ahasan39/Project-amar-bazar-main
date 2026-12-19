@@ -33,9 +33,9 @@ export function FloatingCart() {
   const basketRootRef = useRef<HTMLDivElement | null>(null);
   const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  const whatsappNumber = "8801234567890";
+  const whatsappNumber = "8801820007128";
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "আসসালামু আলাইকুম, আমি একটি প্রশ্ন করতে চাই।",
+    "আসসালামু আলাইকুম, SaudaGhor (সওদাঘর) সম্পর্কে আমার একটি প্রশ্ন আছে।",
   )}`;
 
   const isFreeDelivery = subtotal > FREE_DELIVERY_THRESHOLD;
@@ -401,7 +401,9 @@ export function FloatingCart() {
               </button>
             </div>
             <h3 className="font-bold text-base leading-tight">Hi there! 👋</h3>
-            <p className="text-xs text-white/90 mt-1">How can we help you today?</p>
+            <p className="text-xs text-white/90 mt-1">
+              Welcome to SaudaGhor! How can we help you today?
+            </p>
           </div>
           <a
             href={whatsappLink}
@@ -413,8 +415,10 @@ export function FloatingCart() {
               <WhatsAppIcon className="w-5 h-5 text-white" />
             </span>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-foreground">Message us</p>
-              <p className="text-xs text-muted-foreground">Typically replies in 1 minute</p>
+              <p className="text-sm font-semibold text-foreground">Message SaudaGhor</p>
+              <p className="text-xs text-muted-foreground">
+                +880 1820-007128 · Typically replies fast
+              </p>
             </div>
           </a>
         </div>

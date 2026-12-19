@@ -21,11 +21,11 @@ const tag = (list: Product[], category: string, brand?: string): CatalogProduct[
   list.map((p) => ({
     ...p,
     category,
-    brand: brand ?? "GhorerBazar",
+    brand: brand ?? "SaudaGhor",
     description:
       "Premium quality, sourced directly from trusted producers. Pure, natural and authentic — delivered fresh to your doorstep.",
     longDescription:
-      "GhorerBazar guarantees 100% pure and authentic products. Our items are carefully sourced, hygienically packed and delivered nationwide across Bangladesh. Cash on Delivery available. Free delivery inside Dhaka on orders over ৳1500.",
+      "SaudaGhor guarantees 100% pure and authentic products. Our items are carefully sourced, hygienically packed and delivered nationwide across Bangladesh. Cash on Delivery available. Free delivery inside Dhaka on orders over ৳1500.",
   }));
 
 export const allProducts: CatalogProduct[] = [

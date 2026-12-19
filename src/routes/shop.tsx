@@ -9,9 +9,9 @@ import { categories } from "@/lib/data";
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Shop All Products — GhorerBazar" },
+      { title: "Shop All Products — SaudaGhor" },
       { name: "description", content: "Browse our full collection of authentic groceries: honey, dates, oil, ghee, spices, nuts and more." },
-      { property: "og:title", content: "Shop All Products — GhorerBazar" },
+      { property: "og:title", content: "Shop All Products — SaudaGhor" },
       { property: "og:description", content: "Browse our full collection of authentic groceries." },
     ],
   }),

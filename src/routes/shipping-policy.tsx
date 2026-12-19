@@ -5,8 +5,8 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/shipping-policy")({
   head: () => ({
     meta: [
-      { title: "Shipping Policy — GhorerBazar" },
-      { name: "description", content: "Delivery zones, charges, and timelines for GhorerBazar." },
+      { title: "Shipping Policy — SaudaGhor" },
+      { name: "description", content: "Delivery zones, charges, and timelines for SaudaGhor." },
     ],
   }),
   component: ShippingPage,

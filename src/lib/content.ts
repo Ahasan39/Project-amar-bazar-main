@@ -1,4 +1,7 @@
 // Static informational content: FAQs, blog posts, policies snippets
+import productHoney from "@/assets/product-honey.jpg";
+import productDates from "@/assets/product-dates.jpg";
+import productOil from "@/assets/product-oil.jpg";
 
 export interface FAQ {
   q: string;
@@ -48,20 +51,20 @@ export const blogPosts: BlogPost[] = [
     title: "10 Health Benefits of Pure Honey You Should Know",
     excerpt:
       "Discover why pure, raw honey is one of nature's most powerful superfoods and how it can improve your daily health.",
-    image: "https://backoffice.ghorerbazar.com/productImages/CvT2N1767414529.jpg",
+    image: productHoney,
     date: "March 15, 2025",
-    author: "GhorerBazar Team",
+    author: "SaudaGhor Team",
     body:
-      "Pure honey has been used for centuries as both a food and medicine. Rich in antioxidants, it supports heart health, soothes sore throats, aids digestion, helps wound healing, and provides natural energy. At GhorerBazar, we source our honey directly from beekeepers in the Sundarbans and other pristine regions of Bangladesh, ensuring purity and authenticity in every jar.",
+      "Pure honey has been used for centuries as both a food and medicine. Rich in antioxidants, it supports heart health, soothes sore throats, aids digestion, helps wound healing, and provides natural energy. At SaudaGhor, we source our honey directly from beekeepers in the Sundarbans and other pristine regions of Bangladesh, ensuring purity and authenticity in every jar.",
   },
   {
     slug: "choosing-best-dates",
     title: "How to Choose the Best Dates for Your Family",
     excerpt:
       "From Medjool to Ajwa — a complete guide to selecting premium dates that suit your taste and budget.",
-    image: "https://backoffice.ghorerbazar.com/productImages/vkVdH1767248022.jpg",
+    image: productDates,
     date: "March 10, 2025",
-    author: "GhorerBazar Team",
+    author: "SaudaGhor Team",
     body:
       "Dates are a nutritional powerhouse, packed with fiber, potassium, and natural sugars. Medjool dates are large, soft, and caramel-like — ideal for snacking. Ajwa dates from Madinah have a unique mild sweetness and are highly valued. Sukkari dates are golden, crunchy, and irresistibly sweet. Choose based on your preference and recipe requirements.",
   },
@@ -70,9 +73,9 @@ export const blogPosts: BlogPost[] = [
     title: "The Right Way to Cook with Pure Mustard Oil",
     excerpt:
       "Mustard oil is a staple in Bangladeshi kitchens. Learn how to use it for the best flavor and health benefits.",
-    image: "https://backoffice.ghorerbazar.com/productImages/vkVdH1767248022.jpg",
+    image: productOil,
     date: "March 5, 2025",
-    author: "GhorerBazar Team",
+    author: "SaudaGhor Team",
     body:
       "Pure mustard oil has a strong, pungent aroma that mellows when heated. Always heat it to smoking point first, then reduce the flame before adding ingredients. This brings out a sweet, nutty flavor while preserving its heart-healthy omega-3 fatty acids.",
   },

@@ -6,8 +6,8 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/account/login")({
   head: () => ({
     meta: [
-      { title: "Sign In — GhorerBazar" },
-      { name: "description", content: "Sign in to your GhorerBazar account." },
+      { title: "Sign In — SaudaGhor" },
+      { name: "description", content: "Sign in to your SaudaGhor account." },
     ],
   }),
   component: LoginPage,
@@ -26,7 +26,7 @@ function LoginPage() {
       return;
     }
     if (typeof window !== "undefined") {
-      localStorage.setItem("gb_user", JSON.stringify({ phone, name: "Customer" }));
+      localStorage.setItem("sg_user", JSON.stringify({ phone, name: "Customer" }));
     }
     navigate({ to: "/account" });
   };

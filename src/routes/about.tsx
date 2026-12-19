@@ -6,9 +6,9 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — GhorerBazar" },
-      { name: "description", content: "Learn about GhorerBazar's mission to deliver authentic, pure, and organic food across Bangladesh." },
-      { property: "og:title", content: "About Us — GhorerBazar" },
+      { title: "About Us — SaudaGhor" },
+      { name: "description", content: "Learn about SaudaGhor's mission to deliver authentic, pure, and organic food across Bangladesh." },
+      { property: "og:title", content: "About Us — SaudaGhor" },
       { property: "og:description", content: "Authentic, pure, and organic food delivered nationwide." },
     ],
   }),
@@ -18,10 +18,10 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <PageLayout>
-      <PageHero title="About GhorerBazar" breadcrumbs={[{ label: "About" }]} />
+      <PageHero title="About SaudaGhor" breadcrumbs={[{ label: "About" }]} />
       <section className="mx-auto max-w-4xl px-4 py-10">
         <p className="text-foreground leading-relaxed">
-          GhorerBazar is Bangladesh's trusted online grocery store, dedicated to bringing pure, authentic, and organic food products directly to your doorstep. Founded with a simple mission — to make quality groceries accessible to every household — we work directly with farmers, beekeepers, and trusted producers across the country.
+          SaudaGhor is Bangladesh's trusted online grocery store, dedicated to bringing pure, authentic, and organic food products directly to your doorstep. Founded with a simple mission — to make quality groceries accessible to every household — we work directly with farmers, beekeepers, and trusted producers across the country.
         </p>
         <p className="mt-4 text-foreground leading-relaxed">
           From the pristine forests of the Sundarbans to the date palms of Saudi Arabia, every product we sell is carefully sourced, rigorously tested, and hygienically packed. We believe that what your family eats matters, and we're committed to providing only the very best.

@@ -5,8 +5,8 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/refund-policy")({
   head: () => ({
     meta: [
-      { title: "Refund Policy — GhorerBazar" },
-      { name: "description", content: "How refunds and returns work at GhorerBazar." },
+      { title: "Refund Policy — SaudaGhor" },
+      { name: "description", content: "How refunds and returns work at SaudaGhor." },
     ],
   }),
   component: RefundPage,
@@ -32,7 +32,17 @@ function RefundPage() {
         <h2 className="text-lg font-bold mt-6">Refund Process</h2>
         <p>Once we receive and inspect the returned item, refunds are processed within 5–7 business days to the original payment method or as store credit.</p>
         <h2 className="text-lg font-bold mt-6">Contact</h2>
-        <p>To initiate a return, call +880 1234-567890 or email info@ghorerbazar.com.</p>
+        <p>
+          To initiate a return, call{" "}
+          <a href="tel:+8801820007128" className="text-primary hover:underline">
+            +880 1820-007128
+          </a>{" "}
+          or email{" "}
+          <a href="mailto:info@saudaghor.com" className="text-primary hover:underline">
+            info@saudaghor.com
+          </a>
+          .
+        </p>
       </article>
     </PageLayout>
   );

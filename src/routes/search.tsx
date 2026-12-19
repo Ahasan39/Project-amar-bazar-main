@@ -16,7 +16,7 @@ export const Route = createFileRoute("/search")({
   }),
   head: () => ({
     meta: [
-      { title: "Search — GhorerBazar" },
+      { title: "Search — SaudaGhor" },
       { name: "description", content: "Search across our entire catalog of authentic groceries." },
     ],
   }),

@@ -5,8 +5,8 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/account/register")({
   head: () => ({
     meta: [
-      { title: "Sign Up — GhorerBazar" },
-      { name: "description", content: "Create your free GhorerBazar account." },
+      { title: "Sign Up — SaudaGhor" },
+      { name: "description", content: "Create your free SaudaGhor account." },
     ],
   }),
   component: RegisterPage,
@@ -20,7 +20,7 @@ function RegisterPage() {
     const name = String(fd.get("name") || "");
     const phone = String(fd.get("phone") || "");
     if (typeof window !== "undefined") {
-      localStorage.setItem("gb_user", JSON.stringify({ name, phone }));
+      localStorage.setItem("sg_user", JSON.stringify({ name, phone }));
     }
     navigate({ to: "/account" });
   };

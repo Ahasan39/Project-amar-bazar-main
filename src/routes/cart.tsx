@@ -7,7 +7,7 @@ import { useCart } from "@/lib/cart";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Your Cart — GhorerBazar" },
+      { title: "Your Cart — SaudaGhor" },
       { name: "description", content: "Review items in your shopping cart and proceed to checkout." },
     ],
   }),

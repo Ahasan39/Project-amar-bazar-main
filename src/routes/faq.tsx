@@ -8,9 +8,9 @@ import { faqs } from "@/lib/content";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQs — GhorerBazar" },
-      { name: "description", content: "Frequently asked questions about ordering, delivery, returns and payments at GhorerBazar." },
-      { property: "og:title", content: "FAQs — GhorerBazar" },
+      { title: "FAQs — SaudaGhor" },
+      { name: "description", content: "Frequently asked questions about ordering, delivery, returns and payments at SaudaGhor." },
+      { property: "og:title", content: "FAQs — SaudaGhor" },
       { property: "og:description", content: "Answers to common questions." },
     ],
   }),

@@ -10,7 +10,7 @@ function OrdersPage() {
   let recent: { orderId: string; total: number; items: number } | null = null;
   if (typeof window !== "undefined") {
     try {
-      const raw = localStorage.getItem("gb_last_order");
+      const raw = localStorage.getItem("sg_last_order") ?? localStorage.getItem("gb_last_order");
       if (raw) recent = JSON.parse(raw);
     } catch {
       // ignore

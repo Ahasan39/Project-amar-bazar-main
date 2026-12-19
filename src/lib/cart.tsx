@@ -44,8 +44,10 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-const CART_KEY = "gb_cart";
-const WISH_KEY = "gb_wishlist";
+const CART_KEY = "sg_cart";
+const LEGACY_CART_KEY = "gb_cart";
+const WISH_KEY = "sg_wishlist";
+const LEGACY_WISH_KEY = "gb_wishlist";
 
 function isElementVisible(el: Element | null): el is HTMLElement {
   if (!(el instanceof HTMLElement)) return false;
@@ -100,10 +102,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      const c = localStorage.getItem(CART_KEY);
-      if (c) setItems(JSON.parse(c));
-      const w = localStorage.getItem(WISH_KEY);
-      if (w) setWishlist(JSON.parse(w));
+      const c = localStorage.getItem(CART_KEY) ?? localStorage.getItem(LEGACY_CART_KEY);
+      if (c) {
+        setItems(JSON.parse(c));
+        if (!localStorage.getItem(CART_KEY)) localStorage.setItem(CART_KEY, c);
+      }
+      const w = localStorage.getItem(WISH_KEY) ?? localStorage.getItem(LEGACY_WISH_KEY);
+      if (w) {
+        setWishlist(JSON.parse(w));
+        if (!localStorage.getItem(WISH_KEY)) localStorage.setItem(WISH_KEY, w);
+      }
     } catch {
       // ignore
     }

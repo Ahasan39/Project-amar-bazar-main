@@ -51,8 +51,8 @@ export function SiteHeader() {
             {mobileMenuOpen ? <X size={26} /> : <AlignRight size={26} />}
           </button>
 
-          <Link to="/" className="flex items-center" aria-label="Amar Bazar — Home">
-            <img src={logo} alt="Amar Bazar logo" className="h-9 w-auto" />
+          <Link to="/" className="flex items-center" aria-label="SaudaGhor — Home">
+            <img src={logo} alt="SaudaGhor logo" className="h-9 w-auto" />
           </Link>
 
           <div className="flex items-center gap-3 text-foreground">
@@ -78,8 +78,8 @@ export function SiteHeader() {
       {/* ===== Desktop Header ===== */}
       <div className="hidden lg:block mx-auto max-w-7xl px-4">
         <div className="flex h-20 items-center gap-6">
-          <Link to="/" className="flex-shrink-0" aria-label="Amar Bazar — Home">
-            <img src={logo} alt="Amar Bazar logo" className="h-12 w-auto" />
+          <Link to="/" className="flex-shrink-0" aria-label="SaudaGhor — Home">
+            <img src={logo} alt="SaudaGhor logo" className="h-12 w-auto" />
           </Link>
 
           <form onSubmit={handleSearch} className="flex-1 max-w-xl mx-auto">

@@ -7,7 +7,7 @@ import { useCart } from "@/lib/cart";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — GhorerBazar" },
+      { title: "Checkout — SaudaGhor" },
       { name: "description", content: "Complete your order securely. Cash on Delivery available." },
     ],
   }),
@@ -25,9 +25,9 @@ function CheckoutPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (detailedItems.length === 0) return;
-    const orderId = `GB-${Date.now().toString().slice(-8)}`;
+    const orderId = `SG-${Date.now().toString().slice(-8)}`;
     if (typeof window !== "undefined") {
-      localStorage.setItem("gb_last_order", JSON.stringify({ orderId, total, items: detailedItems.length }));
+      localStorage.setItem("sg_last_order", JSON.stringify({ orderId, total, items: detailedItems.length }));
     }
     clearCart();
     navigate({ to: "/order-success" });

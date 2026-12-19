@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My Account — GhorerBazar" },
+      { title: "My Account — SaudaGhor" },
       { name: "description", content: "Manage your orders, wishlist and profile." },
     ],
   }),
@@ -22,8 +22,11 @@ function AccountLayout() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      const raw = localStorage.getItem("gb_user");
-      if (raw) setUser(JSON.parse(raw));
+      const raw = localStorage.getItem("sg_user") ?? localStorage.getItem("gb_user");
+      if (raw) {
+        setUser(JSON.parse(raw));
+        if (!localStorage.getItem("sg_user")) localStorage.setItem("sg_user", raw);
+      }
     } catch {
       // ignore
     }
@@ -40,7 +43,10 @@ function AccountLayout() {
   ];
 
   const logout = () => {
-    if (typeof window !== "undefined") localStorage.removeItem("gb_user");
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("sg_user");
+      localStorage.removeItem("gb_user");
+    }
     navigate({ to: "/" });
   };
 

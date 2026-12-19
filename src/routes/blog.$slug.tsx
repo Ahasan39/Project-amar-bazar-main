@@ -11,10 +11,10 @@ export const Route = createFileRoute("/blog/$slug")({
   },
   head: ({ loaderData }) => {
     const post = loaderData?.post;
-    if (!post) return { meta: [{ title: "Blog — GhorerBazar" }] };
+    if (!post) return { meta: [{ title: "Blog — SaudaGhor" }] };
     return {
       meta: [
-        { title: `${post.title} — GhorerBazar Blog` },
+        { title: `${post.title} — SaudaGhor Blog` },
         { name: "description", content: post.excerpt },
         { property: "og:title", content: post.title },
         { property: "og:description", content: post.excerpt },

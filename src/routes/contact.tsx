@@ -7,10 +7,10 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — GhorerBazar" },
-      { name: "description", content: "Get in touch with the GhorerBazar team. We're here to help." },
-      { property: "og:title", content: "Contact Us — GhorerBazar" },
-      { property: "og:description", content: "Get in touch with the GhorerBazar team." },
+      { title: "Contact Us — SaudaGhor" },
+      { name: "description", content: "Get in touch with the SaudaGhor team. We're here to help." },
+      { property: "og:title", content: "Contact Us — SaudaGhor" },
+      { property: "og:description", content: "Get in touch with the SaudaGhor team." },
     ],
   }),
   component: ContactPage,
@@ -38,14 +38,24 @@ function ContactPage() {
               <Phone className="text-primary mt-0.5" size={18} />
               <div>
                 <p className="font-medium text-foreground text-sm">Phone</p>
-                <p className="text-sm text-muted-foreground">+880 1234-567890</p>
+                <a
+                  href="tel:+8801820007128"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  +880 1820-007128
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <Mail className="text-primary mt-0.5" size={18} />
               <div>
                 <p className="font-medium text-foreground text-sm">Email</p>
-                <p className="text-sm text-muted-foreground">info@ghorerbazar.com</p>
+                <a
+                  href="mailto:info@saudaghor.com"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  info@saudaghor.com
+                </a>
               </div>
             </div>
           </div>

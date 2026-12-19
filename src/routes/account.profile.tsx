@@ -12,7 +12,7 @@ function ProfilePage() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      const raw = localStorage.getItem("gb_user");
+      const raw = localStorage.getItem("sg_user") ?? localStorage.getItem("gb_user");
       if (raw) setUser(JSON.parse(raw));
     } catch {
       // ignore
@@ -28,7 +28,7 @@ function ProfilePage() {
       email: String(fd.get("email") || ""),
     };
     setUser(next);
-    if (typeof window !== "undefined") localStorage.setItem("gb_user", JSON.stringify(next));
+    if (typeof window !== "undefined") localStorage.setItem("sg_user", JSON.stringify(next));
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };

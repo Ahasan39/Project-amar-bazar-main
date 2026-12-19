@@ -5,7 +5,7 @@ import { PageHero } from "@/components/PageHero";
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — GhorerBazar" },
+      { title: "Privacy Policy — SaudaGhor" },
       { name: "description", content: "How we collect, use and protect your personal information." },
     ],
   }),
@@ -27,7 +27,13 @@ function PrivacyPage() {
         <h2 className="text-lg font-bold mt-6">4. Cookies</h2>
         <p>We use essential cookies to keep your cart and login state. You can disable cookies in your browser, but some features may not work properly.</p>
         <h2 className="text-lg font-bold mt-6">5. Contact</h2>
-        <p>For privacy questions, email us at info@ghorerbazar.com.</p>
+        <p>
+          For privacy questions, email us at{" "}
+          <a href="mailto:info@saudaghor.com" className="text-primary hover:underline">
+            info@saudaghor.com
+          </a>
+          .
+        </p>
       </article>
     </PageLayout>
   );

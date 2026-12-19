@@ -1,4 +1,5 @@
-// Static data for GhorerBazar clone
+// Static catalog and storefront data for SaudaGhor
+import saudaghorBrand from "@/assets/saudaghor-brand.png";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
@@ -199,7 +200,7 @@ export const organicProducts: Product[] = [
 ];
 
 export const brands: Brand[] = [
-  { id: "1", name: "GhorerBazar", image: "https://backoffice.ghorerbazar.com/brand_images/7hNKq1768887947.png" },
+  { id: "1", name: "SaudaGhor", image: saudaghorBrand },
   { id: "2", name: "Glarvest", image: "https://backoffice.ghorerbazar.com/brand_images/RNTIU1763611802.png" },
   { id: "3", name: "Khejuri", image: "https://backoffice.ghorerbazar.com/brand_images/8Gpl21757919440.png" },
   { id: "4", name: "Shosti Food", image: "https://backoffice.ghorerbazar.com/brand_images/8matO1757919401.png" },
@@ -207,12 +208,12 @@ export const brands: Brand[] = [
 ];
 
 export const testimonials: Testimonial[] = [
-  { id: 1, name: "Sultana Yesmin", role: "Housewife", image: "https://backoffice.ghorerbazar.com/testimonial/3qPit1758182893.jpg", text: "Thanks Ghorerbazar for free Honeyraj. Of course, I got it for being a regular customer." },
-  { id: 2, name: "Ayesha Khan", role: "Banker", image: "https://backoffice.ghorerbazar.com/testimonial/0Jti61758182944.png", text: "A trustworthy establishment in this world of disbelief — GhorerBazar." },
+  { id: 1, name: "Sultana Yesmin", role: "Housewife", image: "https://backoffice.ghorerbazar.com/testimonial/3qPit1758182893.jpg", text: "Thanks SaudaGhor for free Honeyraj. Of course, I got it for being a regular customer." },
+  { id: 2, name: "Ayesha Khan", role: "Banker", image: "https://backoffice.ghorerbazar.com/testimonial/0Jti61758182944.png", text: "A trustworthy establishment in this world of disbelief — SaudaGhor." },
   { id: 3, name: "Fariha Akter Tumpa", role: "Entrepreneur", image: "https://backoffice.ghorerbazar.com/testimonial/PZDyt1758183005.jpg", text: "I don't like ghee, but my father really loves it. So I bought some for him. He said this ghee is the best he has ever had." },
-  { id: 4, name: "Shahriar Khan Abir", role: "Service Holder", image: "https://backoffice.ghorerbazar.com/testimonial/7XD7v1758183150.jpg", text: "I am a regular customer of GhorerBazar. Among all the pages I've tried, GhorerBazar is the best." },
+  { id: 4, name: "Shahriar Khan Abir", role: "Service Holder", image: "https://backoffice.ghorerbazar.com/testimonial/7XD7v1758183150.jpg", text: "I am a regular customer of SaudaGhor. Among all the pages I've tried, SaudaGhor is the best." },
   { id: 5, name: "Ahmod Al Kamran", role: "Student", image: "https://backoffice.ghorerbazar.com/testimonial/NgeCj1758183204.jpg", text: "Great quality products with fast delivery. Highly recommended for everyone." },
-  { id: 6, name: "Tanvir Hossain", role: "Software Engineer", image: "https://i.pravatar.cc/150?img=12", text: "Ordering from Amar Bazar is so easy. Products are fresh, packaging is neat, and delivery is always on time." },
+  { id: 6, name: "Tanvir Hossain", role: "Software Engineer", image: "https://i.pravatar.cc/150?img=12", text: "Ordering from SaudaGhor is so easy. Products are fresh, packaging is neat, and delivery is always on time." },
   { id: 7, name: "Nusrat Jahan", role: "Teacher", image: "https://i.pravatar.cc/150?img=47", text: "The honey and dates are absolutely authentic. My whole family loves them. Will keep ordering for sure." },
 ];
 

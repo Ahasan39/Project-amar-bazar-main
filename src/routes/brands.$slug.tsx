@@ -10,8 +10,8 @@ export const Route = createFileRoute("/brands/$slug")({
     const name = params.slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
     return {
       meta: [
-        { title: `${name} Products — GhorerBazar` },
-        { name: "description", content: `Shop ${name} products at GhorerBazar.` },
+        { title: `${name} Products — SaudaGhor` },
+        { name: "description", content: `Shop ${name} products at SaudaGhor.` },
       ],
     };
   },

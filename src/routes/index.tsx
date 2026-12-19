@@ -30,9 +30,9 @@ const TestimonialsSection = lazy(() =>
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GhorerBazar — Authentic Grocery Delivered" },
-      { name: "description", content: "Your trusted online grocery store for authentic, pure, and organic food products. Honey, dates, spices, oil & ghee delivered to your doorstep." },
-      { property: "og:title", content: "GhorerBazar — Authentic Grocery Delivered" },
+      { title: "SaudaGhor — Authentic Grocery Delivered" },
+      { name: "description", content: "SaudaGhor — your trusted online grocery store for authentic, pure, and organic food products. Honey, dates, spices, oil & ghee delivered to your doorstep." },
+      { property: "og:title", content: "SaudaGhor — Authentic Grocery Delivered" },
       { property: "og:description", content: "Your trusted online grocery store for authentic, pure, and organic food products." },
     ],
     links: [

@@ -6,9 +6,9 @@ import { blogPosts } from "@/lib/content";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Blog — GhorerBazar" },
+      { title: "Blog — SaudaGhor" },
       { name: "description", content: "Tips, recipes, and stories about authentic food and healthy living." },
-      { property: "og:title", content: "Blog — GhorerBazar" },
+      { property: "og:title", content: "Blog — SaudaGhor" },
       { property: "og:description", content: "Tips, recipes, and stories about food." },
     ],
   }),

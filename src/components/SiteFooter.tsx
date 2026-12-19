@@ -9,16 +9,16 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* About */}
           <div>
-            <Link to="/" aria-label="Amar Bazar — Home" className="mb-4 bg-card inline-block p-2 rounded">
-              <img src={logo} alt="Amar Bazar logo" className="h-10 w-auto" />
+            <Link to="/" aria-label="SaudaGhor — Home" className="mb-4 bg-card inline-block px-3 py-2 rounded-md">
+              <img src={logo} alt="SaudaGhor logo" className="h-10 w-auto" />
             </Link>
             <p className="text-sm text-card/70 leading-relaxed">
               Your trusted online grocery store for authentic, pure, and organic food products delivered to your doorstep.
             </p>
             <div className="flex gap-3 mt-4">
-              <a href="#" aria-label="Amar Bazar on Facebook" className="w-8 h-8 rounded-full bg-card/10 flex items-center justify-center hover:bg-primary transition-colors text-sm font-bold">f</a>
-              <a href="#" aria-label="Amar Bazar on LinkedIn" className="w-8 h-8 rounded-full bg-card/10 flex items-center justify-center hover:bg-primary transition-colors text-sm font-bold">in</a>
-              <a href="#" aria-label="Amar Bazar on YouTube" className="w-8 h-8 rounded-full bg-card/10 flex items-center justify-center hover:bg-primary transition-colors text-sm font-bold">yt</a>
+              <a href="#" aria-label="SaudaGhor on Facebook" className="w-8 h-8 rounded-full bg-card/10 flex items-center justify-center hover:bg-primary transition-colors text-sm font-bold">f</a>
+              <a href="#" aria-label="SaudaGhor on LinkedIn" className="w-8 h-8 rounded-full bg-card/10 flex items-center justify-center hover:bg-primary transition-colors text-sm font-bold">in</a>
+              <a href="#" aria-label="SaudaGhor on YouTube" className="w-8 h-8 rounded-full bg-card/10 flex items-center justify-center hover:bg-primary transition-colors text-sm font-bold">yt</a>
             </div>
           </div>
 
@@ -66,18 +66,22 @@ export function SiteFooter() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={16} className="flex-shrink-0 text-primary" />
-                <span>+880 1234-567890</span>
+                <a href="tel:+8801820007128" className="hover:text-primary transition-colors">
+                  +880 1820-007128
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail size={16} className="flex-shrink-0 text-primary" />
-                <span>info@ghorerbazar.com</span>
+                <a href="mailto:info@saudaghor.com" className="hover:text-primary transition-colors">
+                  info@saudaghor.com
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-card/10 mt-8 pt-6 text-center text-sm text-card/50">
-          <p>&copy; {new Date().getFullYear()} GhorerBazar. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} SaudaGhor. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -6,7 +6,7 @@ import { PageLayout } from "@/components/PageLayout";
 export const Route = createFileRoute("/order-success")({
   head: () => ({
     meta: [
-      { title: "Order Confirmed — GhorerBazar" },
+      { title: "Order Confirmed — SaudaGhor" },
       { name: "description", content: "Thank you! Your order has been placed successfully." },
     ],
   }),
@@ -18,7 +18,7 @@ function OrderSuccessPage() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      const raw = localStorage.getItem("gb_last_order");
+      const raw = localStorage.getItem("sg_last_order") ?? localStorage.getItem("gb_last_order");
       if (raw) setOrder(JSON.parse(raw));
     } catch {
       // ignore
