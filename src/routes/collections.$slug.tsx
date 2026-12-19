@@ -2,12 +2,11 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageLayout } from "@/components/PageLayout";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
-import { getProductsByCategory, getCategoryName } from "@/lib/products";
-import { categories } from "@/lib/data";
+import { getProductsByCategory, getCategoryName, getCategoryBySlug } from "@/lib/products";
 
 export const Route = createFileRoute("/collections/$slug")({
   loader: ({ params }) => {
-    const cat = categories.find((c) => c.slug === params.slug);
+    const cat = getCategoryBySlug(params.slug);
     if (!cat) throw notFound();
     return { category: cat };
   },

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { categories } from "@/lib/data";
 
 export function FeaturedCategories() {
@@ -19,9 +20,10 @@ export function FeaturedCategories() {
           style={{ ["--marquee-duration" as string]: `${durationSec}s` }}
         >
           {loop.map((cat, idx) => (
-            <a
+            <Link
               key={`${cat.id}-${idx}`}
-              href="#"
+              to="/collections/$slug"
+              params={{ slug: cat.slug }}
               className="flex-shrink-0 flex flex-col items-center gap-2 group/item w-[100px]"
             >
               <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-border group-hover/item:border-primary transition-colors bg-card">
@@ -38,7 +40,7 @@ export function FeaturedCategories() {
               <span className="text-xs font-medium text-foreground text-center group-hover/item:text-primary transition-colors">
                 {cat.name}
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

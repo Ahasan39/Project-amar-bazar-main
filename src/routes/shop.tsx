@@ -25,7 +25,9 @@ function ShopPage() {
 
   const filtered = useMemo(() => {
     let list = [...allProducts];
-    if (activeCat) list = list.filter((p) => p.category === activeCat);
+    if (activeCat) {
+      list = list.filter((p) => p.category === activeCat || p.categories.includes(activeCat));
+    }
     list = list.filter((p) => p.price <= maxPrice);
     if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
     else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
