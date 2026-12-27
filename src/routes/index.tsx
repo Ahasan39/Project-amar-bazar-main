@@ -23,6 +23,11 @@ const ProductSection = lazy(() =>
 const PromoBanners = lazy(() =>
   import("@/components/PromoBanners").then((m) => ({ default: m.PromoBanners })),
 );
+const BrandAmbassadorsSection = lazy(() =>
+  import("@/components/BrandAmbassadorsSection").then((m) => ({
+    default: m.BrandAmbassadorsSection,
+  })),
+);
 const TestimonialsSection = lazy(() =>
   import("@/components/TestimonialsSection").then((m) => ({ default: m.TestimonialsSection })),
 );
@@ -59,6 +64,7 @@ function HomePage() {
         <ProductSection title="Cooking Essentials" products={cookingProducts} viewAllLink="/collections/oil-ghee" />
         <ProductSection title="Just For You" products={honeyProducts.slice(0, 6).concat(cookingProducts.slice(0, 4))} viewAllLink="/shop" />
         <ProductSection title="Organic Certified" products={organicProducts} viewAllLink="/collections/organic" />
+        <BrandAmbassadorsSection />
         <TestimonialsSection />
       </Suspense>
     </PageLayout>

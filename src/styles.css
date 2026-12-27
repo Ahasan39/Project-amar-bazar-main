@@ -294,18 +294,94 @@
 }
 
 /* Folding Floating Social & Contact Action Stack (GPU-composited) */
+@keyframes contact-fab-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes contact-fab-pulse {
+  0% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale3d(1.58, 1.58, 1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale3d(1.58, 1.58, 1);
+    opacity: 0;
+  }
+}
+
+@keyframes contact-fab-wiggle {
+  0%,
+  72%,
+  100% {
+    transform: rotate(0deg) scale3d(1, 1, 1);
+  }
+  78% {
+    transform: rotate(-11deg) scale3d(1.06, 1.06, 1);
+  }
+  84% {
+    transform: rotate(10deg) scale3d(1.06, 1.06, 1);
+  }
+  90% {
+    transform: rotate(-6deg) scale3d(1.03, 1.03, 1);
+  }
+  95% {
+    transform: rotate(4deg) scale3d(1.01, 1.01, 1);
+  }
+}
+
+.contact-fab-idle {
+  will-change: transform;
+  animation: contact-fab-float 2.8s ease-in-out infinite;
+}
+
+.contact-fab-idle:hover,
+.contact-fab-idle:focus-within,
+.contact-fab-idle[data-open="true"] {
+  animation-play-state: paused;
+}
+
+.contact-fab-ring {
+  will-change: transform, opacity;
+  animation: contact-fab-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.contact-fab-ring-delayed {
+  will-change: transform, opacity;
+  animation: contact-fab-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite;
+}
+
+.contact-fab-wiggle {
+  will-change: transform;
+  animation: contact-fab-wiggle 4.4s ease-in-out infinite;
+}
+
+.contact-fab-idle:hover .contact-fab-wiggle,
+.contact-fab-idle[data-open="true"] .contact-fab-wiggle {
+  animation: none;
+}
+
 .contact-stack-item {
   will-change: transform, opacity;
   transition-property: transform, opacity, visibility;
-  transition-duration: 240ms, 180ms, 240ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease, linear;
 }
 
 .contact-stack-item[data-state="closed"] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(0, var(--stack-offset, 24px), 0) scale3d(0.6, 0.6, 1);
+  transform: translate3d(0, var(--stack-offset, 56px), 0) scale3d(0.45, 0.45, 1);
+  transition-duration: 260ms, 180ms, 260ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1), ease, linear;
   transition-delay: var(--stack-delay-close, 0ms);
 }
 
@@ -314,14 +390,16 @@
   visibility: visible;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transition-duration: 380ms, 220ms, 380ms;
+  transition-timing-function: cubic-bezier(0.34, 1.42, 0.64, 1), ease-out, linear;
   transition-delay: var(--stack-delay-open, 0ms);
 }
 
 .contact-stack-icon {
   will-change: transform, opacity;
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 160ms ease;
+    transform 300ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 180ms ease;
 }
 
 .contact-stack-icon[data-visible="true"] {
@@ -331,25 +409,60 @@
 
 .contact-stack-icon[data-visible="false"] {
   opacity: 0;
-  transform: scale3d(0.55, 0.55, 1) rotate(90deg);
+  transform: scale3d(0.5, 0.5, 1) rotate(120deg);
 }
 
 .contact-stack-icon[data-role="close"][data-visible="false"] {
-  transform: scale3d(0.55, 0.55, 1) rotate(-90deg);
+  transform: scale3d(0.5, 0.5, 1) rotate(-120deg);
+}
+
+/* Brand Ambassadors Coverflow & Video Modal (GPU-composited) */
+.ambassador-card {
+  will-change: transform, opacity;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    box-shadow 320ms ease;
+}
+
+@keyframes ambassador-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale3d(0.96, 0.96, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.ambassador-modal-panel {
+  animation: ambassador-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-cart-bounce,
   .animate-cart-mobile-bounce,
-  .animate-cart-badge-pop {
+  .animate-cart-badge-pop,
+  .contact-fab-idle,
+  .contact-fab-ring,
+  .contact-fab-ring-delayed,
+  .contact-fab-wiggle,
+  .ambassador-modal-panel {
     animation: none !important;
+  }
+
+  .contact-fab-ring,
+  .contact-fab-ring-delayed {
+    display: none;
   }
 
   .folding-basket-panel,
   .folding-basket-pill,
   .folding-basket-accordion,
   .contact-stack-item,
-  .contact-stack-icon {
+  .contact-stack-icon,
+  .ambassador-card {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }

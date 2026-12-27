@@ -53,9 +53,9 @@ export function FloatingContactStack({ isOpen, onToggle, onClose }: FloatingCont
       href: PHONE_HREF,
       external: false,
       bgClass: "bg-[#16A34A] hover:bg-[#15803D]",
-      openDelay: "90ms",
+      openDelay: "120ms",
       closeDelay: "0ms",
-      offsetY: "52px",
+      offsetY: "174px",
       icon: <Phone className="w-5 h-5" strokeWidth={2.2} aria-hidden="true" />,
     },
     {
@@ -65,9 +65,9 @@ export function FloatingContactStack({ isOpen, onToggle, onClose }: FloatingCont
       href: WHATSAPP_HREF,
       external: true,
       bgClass: "bg-[#25D366] hover:bg-[#1ebe57]",
-      openDelay: "45ms",
-      closeDelay: "35ms",
-      offsetY: "36px",
+      openDelay: "60ms",
+      closeDelay: "45ms",
+      offsetY: "116px",
       icon: <WhatsAppIcon className="w-[22px] h-[22px]" />,
     },
     {
@@ -78,8 +78,8 @@ export function FloatingContactStack({ isOpen, onToggle, onClose }: FloatingCont
       external: true,
       bgClass: "bg-[#0084FF] hover:bg-[#006FE0]",
       openDelay: "0ms",
-      closeDelay: "70ms",
-      offsetY: "20px",
+      closeDelay: "90ms",
+      offsetY: "58px",
       icon: <MessengerIcon className="w-[22px] h-[22px]" />,
     },
   ];
@@ -139,30 +139,44 @@ export function FloatingContactStack({ isOpen, onToggle, onClose }: FloatingCont
         })}
       </div>
 
-      {/* Bottom circular trigger button (morphs/rotates WhatsApp <-> Close X) */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        aria-controls="floating-contact-stack"
-        aria-label={isOpen ? "Close contact options" : "Open SaudaGhor contact options"}
-        className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-[0_8px_24px_rgba(37,211,102,0.38)] flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-      >
-        <span
-          data-visible={!isOpen}
-          className="contact-stack-icon absolute inset-0 flex items-center justify-center"
+      {/* Bottom circular trigger button (smooth ambient float + pulse + WhatsApp <-> Close X morph) */}
+      <div data-open={isOpen} className="contact-fab-idle relative">
+        {!isOpen && (
+          <>
+            <span
+              aria-hidden="true"
+              className="contact-fab-ring pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/55"
+            />
+            <span
+              aria-hidden="true"
+              className="contact-fab-ring-delayed pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/40"
+            />
+          </>
+        )}
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls="floating-contact-stack"
+          aria-label={isOpen ? "Close contact options" : "Open SaudaGhor contact options"}
+          className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-[0_8px_24px_rgba(37,211,102,0.42)] flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
-          <WhatsAppIcon className="w-6 h-6 lg:w-7 lg:h-7" />
-        </span>
-        <span
-          data-visible={isOpen}
-          data-role="close"
-          className="contact-stack-icon absolute inset-0 flex items-center justify-center"
-        >
-          <X className="w-6 h-6" strokeWidth={2.4} aria-hidden="true" />
-        </span>
-      </button>
+          <span
+            data-visible={!isOpen}
+            className="contact-stack-icon absolute inset-0 flex items-center justify-center"
+          >
+            <WhatsAppIcon className="contact-fab-wiggle w-6 h-6 lg:w-7 lg:h-7" />
+          </span>
+          <span
+            data-visible={isOpen}
+            data-role="close"
+            className="contact-stack-icon absolute inset-0 flex items-center justify-center"
+          >
+            <X className="w-6 h-6" strokeWidth={2.4} aria-hidden="true" />
+          </span>
+        </button>
+      </div>
     </div>
   );
 }
