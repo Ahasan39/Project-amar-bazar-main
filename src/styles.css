@@ -293,6 +293,51 @@
   min-height: 0;
 }
 
+/* Folding Floating Social & Contact Action Stack (GPU-composited) */
+.contact-stack-item {
+  will-change: transform, opacity;
+  transition-property: transform, opacity, visibility;
+  transition-duration: 240ms, 180ms, 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease, linear;
+}
+
+.contact-stack-item[data-state="closed"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, var(--stack-offset, 24px), 0) scale3d(0.6, 0.6, 1);
+  transition-delay: var(--stack-delay-close, 0ms);
+}
+
+.contact-stack-item[data-state="open"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transition-delay: var(--stack-delay-open, 0ms);
+}
+
+.contact-stack-icon {
+  will-change: transform, opacity;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+.contact-stack-icon[data-visible="true"] {
+  opacity: 1;
+  transform: scale3d(1, 1, 1) rotate(0deg);
+}
+
+.contact-stack-icon[data-visible="false"] {
+  opacity: 0;
+  transform: scale3d(0.55, 0.55, 1) rotate(90deg);
+}
+
+.contact-stack-icon[data-role="close"][data-visible="false"] {
+  transform: scale3d(0.55, 0.55, 1) rotate(-90deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cart-bounce,
   .animate-cart-mobile-bounce,
@@ -302,15 +347,17 @@
 
   .folding-basket-panel,
   .folding-basket-pill,
-  .folding-basket-accordion {
+  .folding-basket-accordion,
+  .contact-stack-item,
+  .contact-stack-icon {
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 
-  .folding-basket-panel[data-state="closed"] {
-    transform: none;
-  }
-
-  .folding-basket-pill[data-state="hidden"] {
+  .folding-basket-panel[data-state="closed"],
+  .folding-basket-pill[data-state="hidden"],
+  .contact-stack-item[data-state="closed"],
+  .contact-stack-icon[data-visible="false"] {
     transform: none;
   }
 }
