@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Home, LayoutGrid, ShoppingBag, Search, User } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { useAuth } from "@/lib/auth";
 
 export function MobileBottomNav() {
   const { count, pulseTick } = useCart();
+  const { isAuthenticated } = useAuth();
 
   return (
     <nav
@@ -57,7 +59,7 @@ export function MobileBottomNav() {
           </Link>
         </li>
         <li>
-          <Link to="/account/login" className="flex flex-col items-center justify-center h-full gap-0.5">
+          <Link to={isAuthenticated ? "/account" : "/account/login"} className="flex flex-col items-center justify-center h-full gap-0.5">
             <User size={20} />
             <span className="text-[10px] font-bold tracking-wide">ACCOUNT</span>
           </Link>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, User, Heart, ShoppingCart, MapPin, Menu, ChevronDown, X, AlignRight } from "lucide-react";
 import { navCategories } from "@/lib/data";
 import { useCart } from "@/lib/cart";
+import { useAuth } from "@/lib/auth";
 import logo from "@/assets/logo.png";
 
 export function SiteHeader() {
@@ -11,6 +12,8 @@ export function SiteHeader() {
   const [hideMobileHeader, setHideMobileHeader] = useState(false);
   const navigate = useNavigate();
   const { count, pulseTick } = useCart();
+  const { isAuthenticated, user } = useAuth();
+  const accountTo = isAuthenticated ? "/account" : "/account/login";
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -57,7 +60,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-3 text-foreground">
             <Link to="/track-order" aria-label="Track Order"><MapPin size={20} /></Link>
-            <Link to="/account/login" aria-label="Sign In"><User size={20} /></Link>
+            <Link to={accountTo} aria-label={isAuthenticated ? "My Account" : "Sign In"}><User size={20} /></Link>
             <Link to="/account/wishlist" aria-label="Wishlist"><Heart size={20} /></Link>
             <Link to="/cart" aria-label={`Cart, ${count} items`} data-cart-target="header-cart" className="relative">
               <ShoppingCart size={20} />
@@ -102,9 +105,11 @@ export function SiteHeader() {
               <MapPin size={22} />
               <span className="text-[11px] mt-0.5 text-primary font-medium">Track Order</span>
             </Link>
-            <Link to="/account/login" className="flex flex-col items-center text-foreground hover:text-primary transition-colors">
+            <Link to={accountTo} className="flex flex-col items-center text-foreground hover:text-primary transition-colors">
               <User size={22} />
-              <span className="text-[11px] mt-0.5 text-primary font-medium">Sign In</span>
+              <span className="text-[11px] mt-0.5 text-primary font-medium">
+                {isAuthenticated ? (user?.name?.split(" ")[0] ?? "Account") : "Sign In"}
+              </span>
             </Link>
             <Link to="/account/wishlist" className="flex flex-col items-center text-foreground hover:text-primary transition-colors">
               <Heart size={22} />

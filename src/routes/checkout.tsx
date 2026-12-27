@@ -3,6 +3,7 @@ import { useState } from "react";
 import { PageLayout } from "@/components/PageLayout";
 import { PageHero } from "@/components/PageHero";
 import { useCart } from "@/lib/cart";
+import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/checkout")({
 function CheckoutPage() {
   const navigate = useNavigate();
   const { detailedItems, subtotal, clearCart } = useCart();
+  const { recordOrder } = useAuth();
   const [zone, setZone] = useState<"inside" | "outside">("inside");
   const [payment, setPayment] = useState<"cod" | "bkash" | "card">("cod");
   const shipping = zone === "inside" ? (subtotal > 1500 ? 0 : 70) : 130;
@@ -26,9 +28,7 @@ function CheckoutPage() {
     e.preventDefault();
     if (detailedItems.length === 0) return;
     const orderId = `SG-${Date.now().toString().slice(-8)}`;
-    if (typeof window !== "undefined") {
-      localStorage.setItem("sg_last_order", JSON.stringify({ orderId, total, items: detailedItems.length }));
-    }
+    recordOrder({ orderId, total, items: detailedItems.length });
     clearCart();
     navigate({ to: "/order-success" });
   };
