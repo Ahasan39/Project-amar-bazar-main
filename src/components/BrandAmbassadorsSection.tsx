@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Play,
   Sparkles,
   Volume2,
@@ -23,6 +24,8 @@ export function BrandAmbassadorsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(true);
   const [modalVideoIndex, setModalVideoIndex] = useState<number | null>(null);
+  const [embedLoaded, setEmbedLoaded] = useState(false);
+  const [embedError, setEmbedError] = useState(false);
   const pointerStartX = useRef<number | null>(null);
   const lastFocusedTriggerRef = useRef<HTMLElement | null>(null);
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -38,11 +41,15 @@ export function BrandAmbassadorsSection() {
   const openModal = useCallback((index: number, triggerEl?: HTMLElement | null) => {
     lastFocusedTriggerRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
     setActiveIndex(index);
+    setEmbedLoaded(false);
+    setEmbedError(false);
     setModalVideoIndex(index);
   }, []);
 
   const closeModal = useCallback(() => {
     setModalVideoIndex(null);
+    setEmbedLoaded(false);
+    setEmbedError(false);
     window.requestAnimationFrame(() => {
       lastFocusedTriggerRef.current?.focus();
     });
@@ -50,6 +57,8 @@ export function BrandAmbassadorsSection() {
 
   const stepModal = useCallback(
     (delta: number) => {
+      setEmbedLoaded(false);
+      setEmbedError(false);
       setModalVideoIndex((prev) => {
         if (prev === null) return null;
         const next = (prev + delta + total) % total;
@@ -378,7 +387,11 @@ export function BrandAmbassadorsSection() {
               <div className="flex items-center gap-1.5 flex-shrink-0">
                 <button
                   type="button"
-                  onClick={() => setMuted((prev) => !prev)}
+                  onClick={() => {
+                    setEmbedLoaded(false);
+                    setEmbedError(false);
+                    setMuted((prev) => !prev);
+                  }}
                   aria-label={muted ? "Unmute video" : "Mute video"}
                   aria-pressed={!muted}
                   className="w-8 h-8 rounded-full border border-border text-foreground hover:border-primary hover:text-primary flex items-center justify-center transition-colors"
@@ -399,16 +412,35 @@ export function BrandAmbassadorsSection() {
 
             {/* 16:9 Media Stage */}
             <div className="relative aspect-video bg-black overflow-hidden">
-              {activeModalVideo.youtubeId ? (
-                <iframe
-                  key={`${activeModalVideo.id}-${muted ? "muted" : "sound"}`}
-                  src={`https://www.youtube-nocookie.com/embed/${activeModalVideo.youtubeId}?autoplay=1&rel=0&mute=${muted ? 1 : 0}`}
-                  title={activeModalVideo.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full border-0"
-                />
-              ) : activeModalVideo.videoUrl ? (
+              {activeModalVideo.youtubeId && !embedError ? (
+                <>
+                  {!embedLoaded && (
+                    <div className="absolute inset-0 z-0">
+                      <img
+                        src={activeModalVideo.thumbnail}
+                        alt=""
+                        className="w-full h-full object-cover opacity-50"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                        <span className="rounded-full bg-card/90 text-foreground px-3.5 py-1.5 text-xs font-semibold shadow-md">
+                          Loading video…
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                  <iframe
+                    key={`${activeModalVideo.id}-${muted ? "muted" : "sound"}`}
+                    src={`https://www.youtube-nocookie.com/embed/${activeModalVideo.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&mute=${muted ? 1 : 0}`}
+                    title={activeModalVideo.title}
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    onLoad={() => setEmbedLoaded(true)}
+                    onError={() => setEmbedError(true)}
+                    className="relative z-10 w-full h-full border-0"
+                  />
+                </>
+              ) : activeModalVideo.videoUrl && !embedError ? (
                 <video
                   key={activeModalVideo.id}
                   src={activeModalVideo.videoUrl}
@@ -417,6 +449,7 @@ export function BrandAmbassadorsSection() {
                   autoPlay
                   muted={muted}
                   playsInline
+                  onError={() => setEmbedError(true)}
                   className="w-full h-full object-contain"
                 />
               ) : (
@@ -429,26 +462,52 @@ export function BrandAmbassadorsSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30 flex flex-col items-center justify-center text-center px-6">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3 py-1 text-[11px] font-semibold shadow-md">
                       <Sparkles size={12} aria-hidden="true" />
-                      Sample Campaign Preview · {activeModalVideo.duration}
+                      {embedError ? "Embed Blocked by Browser" : "Campaign Preview"} ·{" "}
+                      {activeModalVideo.duration}
                     </span>
                     <p className="mt-3 max-w-lg text-sm sm:text-base font-medium text-white leading-relaxed">
                       {activeModalVideo.caption}
                     </p>
-                    <p className="mt-3 text-[11px] text-white/75">
-                      Audio: {muted ? "Muted" : "Unmuted"} · Ready for YouTube ID or MP4 campaign
-                      video in <code className="text-white/95">src/data/brandAmbassadors.ts</code>
-                    </p>
+                    {activeModalVideo.youtubeId && (
+                      <a
+                        href={`https://www.youtube.com/watch?v=${activeModalVideo.youtubeId}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                      >
+                        Watch on YouTube
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               )}
             </div>
 
             {/* Modal Footer / Prev-Next Navigation */}
-            <div className="px-4 sm:px-5 py-3 border-t border-border bg-card flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground tabular-nums">
-                Story {modalVideoIndex + 1} of {total}
-              </span>
-              <div className="flex items-center gap-2">
+            <div className="px-4 sm:px-5 py-3 border-t border-border bg-card flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="text-xs text-muted-foreground tabular-nums">
+                  Story {modalVideoIndex + 1} of {total}
+                </span>
+                {activeModalVideo.needsReplacement && (
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                    Temporary stand-in video
+                  </span>
+                )}
+                {activeModalVideo.youtubeId && (
+                  <a
+                    href={`https://www.youtube.com/watch?v=${activeModalVideo.youtubeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                  >
+                    Watch on YouTube
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+              <div className="flex items-center gap-2 ml-auto">
                 <button
                   type="button"
                   onClick={() => stepModal(-1)}
