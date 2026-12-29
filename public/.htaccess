@@ -1,0 +1,35 @@
+# SaudaGhor — Hostinger Shared Hosting (Apache / LiteSpeed) configuration
+# Upload the CONTENTS of dist/client/ (including this .htaccess file) directly into public_html/
+
+Options -Indexes
+DirectoryIndex index.html _shell.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Enforce HTTPS on saudaghor.com
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^(www\.)?saudaghor\.com$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Serve existing static files and prerendered route directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback for any non-prerendered client routes
+  RewriteRule ^ _shell.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Long-term immutable caching for Vite content-hashed assets
+  <FilesMatch "\.(js|css|png|jpg|jpeg|webp|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Revalidate HTML pages on every load so new deploys appear immediately
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
