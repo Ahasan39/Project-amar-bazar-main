@@ -7,6 +7,7 @@
     "dev": "vite dev",
     "build": "vite build && node scripts/prepare-hostinger.mjs --postbuild",
     "build:hostinger": "node scripts/prepare-hostinger.mjs",
+    "build:hostinger:flat": "node scripts/prepare-hostinger.mjs --flatten-dist",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",

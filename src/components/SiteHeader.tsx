@@ -1,6 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search, User, Heart, ShoppingCart, MapPin, Menu, ChevronDown, X, AlignRight } from "lucide-react";
+import {
+  Search,
+  User,
+  Heart,
+  ShoppingCart,
+  MapPin,
+  Menu,
+  ChevronDown,
+  X,
+  AlignRight,
+} from "lucide-react";
 import { navCategories } from "@/lib/data";
 import { useCart } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
@@ -55,14 +65,33 @@ export function SiteHeader() {
           </button>
 
           <Link to="/" className="flex items-center" aria-label="SaudaGhor — Home">
-            <img src={logo} alt="SaudaGhor logo" className="h-9 w-auto" />
+            <img
+              src={logo}
+              alt="SaudaGhor logo"
+              width={105}
+              height={36}
+              decoding="async"
+              fetchPriority="high"
+              className="h-9 w-auto"
+            />
           </Link>
 
           <div className="flex items-center gap-3 text-foreground">
-            <Link to="/track-order" aria-label="Track Order"><MapPin size={20} /></Link>
-            <Link to={accountTo} aria-label={isAuthenticated ? "My Account" : "Sign In"}><User size={20} /></Link>
-            <Link to="/account/wishlist" aria-label="Wishlist"><Heart size={20} /></Link>
-            <Link to="/cart" aria-label={`Cart, ${count} items`} data-cart-target="header-cart" className="relative">
+            <Link to="/track-order" aria-label="Track Order">
+              <MapPin size={20} />
+            </Link>
+            <Link to={accountTo} aria-label={isAuthenticated ? "My Account" : "Sign In"}>
+              <User size={20} />
+            </Link>
+            <Link to="/account/wishlist" aria-label="Wishlist">
+              <Heart size={20} />
+            </Link>
+            <Link
+              to="/cart"
+              aria-label={`Cart, ${count} items`}
+              data-cart-target="header-cart"
+              className="relative"
+            >
               <ShoppingCart size={20} />
               <span
                 key={pulseTick}
@@ -82,7 +111,15 @@ export function SiteHeader() {
       <div className="hidden lg:block mx-auto max-w-7xl px-4">
         <div className="flex h-20 items-center gap-6">
           <Link to="/" className="flex-shrink-0" aria-label="SaudaGhor — Home">
-            <img src={logo} alt="SaudaGhor logo" className="h-12 w-auto" />
+            <img
+              src={logo}
+              alt="SaudaGhor logo"
+              width={140}
+              height={48}
+              decoding="async"
+              fetchPriority="high"
+              className="h-12 w-auto"
+            />
           </Link>
 
           <form onSubmit={handleSearch} className="flex-1 max-w-xl mx-auto">
@@ -94,24 +131,37 @@ export function SiteHeader() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full rounded-full border border-border bg-card px-5 py-2.5 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
-              <button type="submit" aria-label="Search" className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary">
+              <button
+                type="submit"
+                aria-label="Search"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary"
+              >
                 <Search size={18} />
               </button>
             </div>
           </form>
 
           <div className="flex items-center gap-5 ml-auto">
-            <Link to="/track-order" className="flex flex-col items-center text-foreground hover:text-primary transition-colors">
+            <Link
+              to="/track-order"
+              className="flex flex-col items-center text-foreground hover:text-primary transition-colors"
+            >
               <MapPin size={22} />
               <span className="text-[11px] mt-0.5 text-primary font-medium">Track Order</span>
             </Link>
-            <Link to={accountTo} className="flex flex-col items-center text-foreground hover:text-primary transition-colors">
+            <Link
+              to={accountTo}
+              className="flex flex-col items-center text-foreground hover:text-primary transition-colors"
+            >
               <User size={22} />
               <span className="text-[11px] mt-0.5 text-primary font-medium">
                 {isAuthenticated ? (user?.name?.split(" ")[0] ?? "Account") : "Sign In"}
               </span>
             </Link>
-            <Link to="/account/wishlist" className="flex flex-col items-center text-foreground hover:text-primary transition-colors">
+            <Link
+              to="/account/wishlist"
+              className="flex flex-col items-center text-foreground hover:text-primary transition-colors"
+            >
               <Heart size={22} />
               <span className="text-[11px] mt-0.5 text-primary font-medium">Wishlist</span>
             </Link>
@@ -133,7 +183,10 @@ export function SiteHeader() {
               </div>
               <span className="text-[11px] mt-0.5 text-primary font-medium">Cart</span>
             </Link>
-            <Link to="/shop" className="flex flex-col items-center text-foreground hover:text-primary transition-colors">
+            <Link
+              to="/shop"
+              className="flex flex-col items-center text-foreground hover:text-primary transition-colors"
+            >
               <Menu size={22} />
               <span className="text-[11px] mt-0.5 text-primary font-medium">Shop</span>
             </Link>
@@ -174,7 +227,6 @@ export function SiteHeader() {
           </ul>
         </div>
       </nav>
-
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
